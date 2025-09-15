@@ -21,6 +21,7 @@
       "@/*": ["src/*"],
       "@/icons/*": ["public/icons/*"],
       "@/utils/*": ["src/ts/utils/*"],
+      "@/types/*": ["src/types/*"],
       "@/components/*": ["src/components/*"],
       "@/css/*": ["src/css/*"],
       "@/pages/*": ["src/pages/*"],

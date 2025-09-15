@@ -1,5 +1,5 @@
 import { Plugin } from "vite";
-import { existsSync, readFileSync } from "fs";
+import { existsSync } from "fs";
 import path from "path";
 import { getPagesDir, detectPagesDir } from "../config/pages.js";
 
@@ -17,12 +17,13 @@ function multipageDevPlugin(pagesPath: string): Plugin {
 
       server.middlewares.use((req, res, next) => {
         if (req.url && req.url.endsWith(".html")) {
-          const pagePath = path.resolve(pagesDir, req.url.replace(/^\//, ""));
+          const fileName = req.url.replace(/^\//, "");
+          const pagePath = path.resolve(pagesDir, fileName);
 
           if (existsSync(pagePath)) {
-            res.setHeader("Content-Type", "text/html");
-            res.end(readFileSync(pagePath));
-            return;
+            // Transform the URL to let Vite handle the file processing
+            const relativePath = path.relative(process.cwd(), pagePath);
+            req.url = `/${relativePath}`;
           }
         }
         next();
@@ -44,8 +45,8 @@ function multipageDevPluginAuto(): Plugin {
       if (!detectedPath) {
         throw new Error(
           "multipageDevPluginAuto: Could not find pages directory.\n" +
-            "Searched for: src/pages, src/views, app/pages, pages, views, templates\n" +
-            "Use multipageDevPlugin(path) to specify explicitly.",
+          "Searched for: src/pages, src/views, app/pages, pages, views, templates\n" +
+          "Use multipageDevPlugin(path) to specify explicitly.",
         );
       }
 
@@ -54,12 +55,13 @@ function multipageDevPluginAuto(): Plugin {
 
       server.middlewares.use((req, res, next) => {
         if (req.url && req.url.endsWith(".html")) {
-          const pagePath = path.resolve(pagesDir, req.url.replace(/^\//, ""));
+          const fileName = req.url.replace(/^\//, "");
+          const pagePath = path.resolve(pagesDir, fileName);
 
           if (existsSync(pagePath)) {
-            res.setHeader("Content-Type", "text/html");
-            res.end(readFileSync(pagePath));
-            return;
+            // Transform the URL to let Vite handle the file processing
+            const relativePath = path.relative(process.cwd(), pagePath);
+            req.url = `/${relativePath}`;
           }
         }
         next();
