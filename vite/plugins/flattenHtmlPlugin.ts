@@ -10,7 +10,7 @@ import path from 'path';
 export function flattenHtmlPlugin(pagesPath: string): Plugin {
   return {
     name: 'flatten-html',
-    writeBundle(options, bundle) {
+    writeBundle(options) {
       const distDir = options.dir || 'dist';
       const srcPagesDir = path.join(distDir, pagesPath);
 
@@ -67,7 +67,7 @@ export function flattenHtmlPlugin(pagesPath: string): Plugin {
 export function flattenHtmlPluginAuto(): Plugin {
   return {
     name: 'flatten-html-auto',
-    writeBundle(options, bundle) {
+    writeBundle(options) {
       const distDir = options.dir || 'dist';
       const commonPaths = [
         'src/pages',

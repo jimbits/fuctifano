@@ -14,7 +14,7 @@ document.documentElement.classList.toggle(
   (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches),
 );
 
-function toggleThemeColor(e: MouseEvent) {
+function toggleThemeColor() {
   darkMode = !darkMode
   switch (darkMode) {
     case true:
