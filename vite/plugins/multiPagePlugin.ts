@@ -15,7 +15,7 @@ function multipageDevPlugin(pagesPath: string): Plugin {
       // Validate that the pages directory exists when the server starts
       const pagesDir = getPagesDir(pagesPath);
 
-      server.middlewares.use((req, res, next) => {
+      server.middlewares.use((req, _res, next) => {
         if (req.url && req.url.endsWith(".html")) {
           const fileName = req.url.replace(/^\//, "");
           const pagePath = path.resolve(pagesDir, fileName);
@@ -53,7 +53,7 @@ function multipageDevPluginAuto(): Plugin {
       console.log(`Auto-detected pages directory: ${detectedPath}`);
       const pagesDir = getPagesDir(detectedPath);
 
-      server.middlewares.use((req, res, next) => {
+      server.middlewares.use((req, _res, next) => {
         if (req.url && req.url.endsWith(".html")) {
           const fileName = req.url.replace(/^\//, "");
           const pagePath = path.resolve(pagesDir, fileName);

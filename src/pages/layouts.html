@@ -1,33 +1,86 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout Examples</title>
+    <link rel="stylesheet" href="/src/css/tailwind.css" />
+  </head>
 
-    <head>
-        <meta charset="UTF-8" />
-        <link rel="icon"
-              type="image/svg+xml"
-              href="/vite.svg" />
-        <meta name="viewport"
-              content="width=device-width, initial-scale=1.0" />
-        <title>Layout Examples</title>
-        <link rel="stylesheet"
-              href="/src/css/tailwind.css">
-    </head>
+  <body class="bg-gray-100">
+    <nav class="flex justify-between py-2 px-6">
+      <a href="index.html" class="text-xs text-gray-500 dark:stroke-gray-500">
+        <figure class="inline-flex items-center gap-1.25">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            class="size-6 fill-none stroke-current dark:stroke-gray-500"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"
+            />
+          </svg>
 
-    <body class="  bg-gray-100">
-        <nav class="bg-rose-600">
-            <ul class="flex justify-center gap-8 py-2 text-white font-semibold text-sm uppercase">
-                <li><a href="./index.html">home</a></li>
-                <li><a href="./sandbox.html">sandbox</a></li>
-                <li><a href="./layouts.html">layout</a></li>
-            </ul>
-        </nav>
-        <header>
-            <h1 class="text-center text-2xl">Section Layout Examples</h1>
-        </header>
+          <figcaption>Brand</figcaption>
+        </figure></a
+      >
 
-    </body>
-
-
-
-
+      <div class="hidden">
+        <ul
+          class="flex justify-center gap-8 py-2 font-semibold text-sm uppercase"
+        >
+          <li><a href="./index.html">home</a></li>
+          <li><a href="./sandbox.html">sandbox</a></li>
+          <li><a href="./layouts.html">layout</a></li>
+        </ul>
+      </div>
+      <!-- sun -->
+      <button
+        id="colorToggleMode"
+        class="flex flex-col items-center"
+        type="button"
+        title="Toggle page light and dark mode"
+        aria-label="Toggle for page light and dark mode"
+      >
+        <svg
+          id="lightModeIcon"
+          class="fill-none stroke-2 stroke-current w-6 h-6 hidden dark:stroke-gray-400"
+          viewBox="0 0 24 24"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg
+          id="darkModeIcon"
+          class="stroke-0 fill-current dark:fill-gray-400 w-6 h-6"
+          viewBox="0 0 512 512"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M279.135 512c78.756 0 150.982-35.804 198.844-94.775 28.27-34.831-2.558-85.722-46.249-77.401-82.348 15.683-158.272-47.268-158.272-130.792 0-48.424 26.06-92.292 67.434-115.836 38.745-22.05 28.999-80.788-15.022-88.919A257.936 257.936 0 0 0 279.135 0c-141.36 0-256 114.575-256 256 0 141.36 114.576 256 256 256zm0-464c12.985 0 25.689 1.201 38.016 3.478-54.76 31.163-91.693 90.042-91.693 157.554 0 113.848 103.641 199.2 215.252 177.944C402.574 433.964 344.366 464 279.135 464c-114.875 0-208-93.125-208-208s93.125-208 208-208z"
+          ></path>
+        </svg>
+        <span id="modeText" class="text-xs text-current">dark mode</span>
+        <span class="sr-only">Button toggle for page light and dark mode</span>
+      </button>
+    </nav>
+    <header>
+      <h1 class="text-center text-2xl">Section Layout Examples</h1>
+    </header>
+  </body>
 </html>
